@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bolsa de Trabajo | Blackwell University</title>
+    <title>Bolsa de Trabajo | Blackwell Global University</title>
     <style>
       @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
@@ -14,14 +14,26 @@
       }
 
       :root {
-        --bg-color: #f7f9fc;
-        --accent-start: #0078d4; /* Azul corporativo */
-        --accent-end: #4dabf7; /* Azul claro degradado */
-        --accent-hover: #005a9e; /* Azul hover */
-        --text-primary: #1a202c;
+        /* Paleta Oficial Blackwell Global University (BGU) */
+        --bgu-blue-blackwell: #003366; /* Azul Blackwell: cabeceras, botones CTA principales */
+        --bgu-blue-deep: #002855; /* Azul Profundo: textos de énfasis, hover, sombras */
+        --bgu-blue-bright: #0056b3; /* Azul BGU Brillante: acentos, gradientes, iconos */
+        --bgu-white: #ffffff; /* Blanco Puro: fondos de tarjetas, texto sobre botones */
+        --bgu-gray-cloud: #f8f9fa; /* Gris Nube: fondos secundarios, divisores, badges */
+        --bgu-cyan: #0099ff; /* Celeste brillante: acentos dinámicos, foco, avisos */
+
+        /* Capas con contraste notorio entre niveles */
+        --bg-outer: #e6edf5; /* Sección mayor (fondo exterior suave con matiz institucional) */
+        --bg-container: #f4f7fb; /* Sección envolvente (contenedor tenue) */
+        --border-container: #cbd5e1; /* Borde visible del contenedor */
+        --bg-card: var(--bgu-white); /* Fondo de tarjetas (Blanco Puro) */
+        --border-card: #e2e8f0; /* Borde sutil de la tarjeta */
+        --bg-gray-cloud: var(--bgu-gray-cloud); /* Gris Nube para elementos secundarios */
+
+        /* Textos */
+        --text-primary: #0f1e36;
         --text-secondary: #4a5568;
-        --border-color: rgba(255, 255, 255, 0.4);
-        --shadow-color: rgba(0, 0, 0, 0.05);
+        --text-muted: #64748b;
       }
 
       body {
@@ -33,7 +45,7 @@
           sans-serif;
         margin: 0;
         padding: 40px 20px;
-        background-color: var(--bg-color);
+        background-color: var(--bg-outer);
         color: var(--text-primary);
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
@@ -42,7 +54,7 @@
         min-height: 100vh;
       }
 
-      /* Fondo animado estilo Aurora */
+      /* Fondo sutil animado con los azules de Blackwell */
       body::before {
         content: '';
         position: fixed;
@@ -52,14 +64,14 @@
         height: 100%;
         background:
           radial-gradient(
-            circle at 15% 30%,
-            rgba(0, 120, 212, 0.1),
-            transparent 40%
+            circle at 15% 25%,
+            rgba(0, 51, 102, 0.08),
+            transparent 45%
           ),
           radial-gradient(
-            circle at 85% 70%,
-            rgba(77, 171, 247, 0.1),
-            transparent 40%
+            circle at 85% 75%,
+            rgba(0, 86, 179, 0.09),
+            transparent 45%
           );
         filter: blur(80px);
         z-index: -1;
@@ -75,7 +87,19 @@
         }
       }
 
-      /* Adaptación automática cuando se inserta dentro de un iframe (Campus Virtual / Moodle) */
+      /* Contenedor: Sección envolvente con contraste notorio */
+      .container {
+        max-width: 850px;
+        width: 100%;
+        margin: 0 auto;
+        background-color: var(--bg-container);
+        border: 1px solid var(--border-container);
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 40, 85, 0.08);
+        padding: 35px 38px;
+      }
+
+      /* Adaptación en iframe (Campus Virtual / Moodle) */
       body.in-iframe {
         padding: 10px 4px;
         background-color: transparent;
@@ -83,30 +107,15 @@
       }
 
       body.in-iframe::before {
-        display: none; /* Elimina la carga gráfica pesada en el iframe del campus */
+        display: none;
       }
 
       body.in-iframe .container {
-        background-color: transparent;
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-        border: none;
-        box-shadow: none;
-        padding: 0;
-        max-width: 100%;
-      }
-
-      .container {
-        max-width: 850px;
-        width: 100%;
-        margin: 0 auto;
-        background-color: rgba(255, 255, 255, 0.82);
-        backdrop-filter: blur(24px) saturate(180%);
-        -webkit-backdrop-filter: blur(24px) saturate(180%);
-        border-radius: 16px;
-        border: 1px solid var(--border-color);
-        box-shadow: 0 8px 32px 0 var(--shadow-color);
-        padding: 35px 40px;
+        background-color: var(--bg-container);
+        border: 1px solid var(--border-container);
+        box-shadow: 0 4px 18px rgba(0, 40, 85, 0.06);
+        padding: 24px 20px;
+        border-radius: 14px;
       }
 
       h1 {
@@ -117,8 +126,8 @@
         margin-bottom: 35px;
         background: linear-gradient(
           90deg,
-          var(--accent-start),
-          var(--accent-end)
+          var(--bgu-blue-blackwell),
+          var(--bgu-blue-bright)
         );
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
@@ -128,37 +137,139 @@
         transition: opacity 0.5s ease-in-out;
       }
 
+      /* Tarjeta de oferta */
       .job-item {
-        background-color: rgba(255, 255, 255, 0.95);
-        border: 1px solid #e2e8f0;
-        border-radius: 12px;
+        background-color: var(--bg-card);
+        border: 1px solid var(--border-card);
+        border-radius: 14px;
         padding: 24px 28px;
         margin-bottom: 22px;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+        box-shadow:
+          0 4px 12px rgba(0, 40, 85, 0.05),
+          0 1px 3px rgba(0, 0, 0, 0.03);
         transition:
           transform 0.2s ease-in-out,
-          box-shadow 0.2s ease-in-out;
+          box-shadow 0.2s ease-in-out,
+          border-color 0.2s ease-in-out;
       }
 
       .job-item:hover {
         transform: translateY(-3px);
-        box-shadow: 0 10px 22px rgba(0, 0, 0, 0.08);
+        box-shadow: 0 10px 24px rgba(0, 40, 85, 0.12);
+        border-color: #cbd5e1;
+      }
+
+      /* Cabecera de la tarjeta: Título + Logo opcional */
+      .job-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 18px;
+        margin-bottom: 12px;
+      }
+
+      .job-header-text {
+        flex: 1;
       }
 
       .job-title {
-        font-size: 1.4rem;
+        font-size: 1.35rem;
         line-height: 1.35;
-        font-weight: 600;
-        color: var(--text-primary);
-        margin: 0 0 12px 0;
+        font-weight: 700;
+        color: var(--bgu-blue-blackwell);
+        margin: 0;
         word-break: break-word;
+        transition: color 0.2s ease;
       }
 
+      .job-item:hover .job-title {
+        color: var(--bgu-blue-bright);
+      }
+
+      /* Logo de la empresa */
+      .job-company-logo {
+        width: 52px;
+        height: 52px;
+        object-fit: contain;
+        border-radius: 10px;
+        border: 1px solid #e2e8f0;
+        background-color: #ffffff;
+        padding: 4px;
+        flex-shrink: 0;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      }
+
+      /* Metadatos (Empresa, Ubicación, Modalidad, Sueldo, Portal) */
+      .job-meta-list {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        margin: 14px 0 16px 0;
+        font-size: 0.94rem;
+        color: var(--text-secondary);
+      }
+
+      .job-meta-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .job-meta-icon {
+        font-size: 1rem;
+        line-height: 1;
+        width: 20px;
+        display: inline-flex;
+        justify-content: center;
+      }
+
+      .job-company-highlight {
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      /* Tags / Badges de apoyo (Sueldo y Modalidad) */
+      .job-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+
+      .badge {
+        font-size: 0.8rem;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 6px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .badge-salary {
+        background-color: #e8f5e9;
+        color: #1b5e20;
+        border: 1px solid #c8e6c9;
+      }
+
+      .badge-modality {
+        background-color: #e3f2fd;
+        color: var(--bgu-blue-deep);
+        border: 1px solid #bbdefb;
+      }
+
+      .badge-portal {
+        background-color: var(--bg-gray-cloud);
+        color: var(--text-secondary);
+        border: 1px solid #e2e8f0;
+      }
+
+      /* Descripción */
       .job-description {
-        font-size: 0.98rem;
-        line-height: 1.65;
-        color: #4a5568;
-        margin-bottom: 22px;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: var(--text-secondary);
+        margin: 0 0 18px 0;
         white-space: pre-line;
         word-break: break-word;
       }
@@ -166,10 +277,11 @@
       .job-item hr {
         border: 0;
         height: 1px;
-        background-color: #edf2f7;
-        margin: 18px 0;
+        background-color: #e2e8f0;
+        margin: 16px 0;
       }
 
+      /* Footer de la tarjeta */
       .job-footer {
         display: flex;
         justify-content: space-between;
@@ -178,38 +290,61 @@
         flex-wrap: wrap;
       }
 
+      /* Badge de fecha con Gris Nube y acento Azul Blackwell */
       .job-date {
-        font-size: 0.88rem;
+        font-size: 0.85rem;
         font-weight: 500;
         color: var(--text-secondary);
+        background-color: var(--bg-gray-cloud);
+        padding: 6px 12px;
+        border-radius: 6px;
+        border: 1px solid #e2e8f0;
         display: inline-flex;
         align-items: center;
-        gap: 6px;
+        gap: 8px;
       }
 
+      .job-date::before {
+        content: '';
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: var(--bgu-blue-blackwell);
+      }
+
+      /* Botón de acción con Azul Blackwell oficial (#003366) */
       .job-link {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        background-color: var(--accent-start);
-        color: white;
-        padding: 11px 22px;
+        background-color: var(--bgu-blue-blackwell);
+        color: #ffffff;
+        padding: 11px 24px;
         border-radius: 8px;
         text-decoration: none;
-        font-weight: 500;
+        font-weight: 600;
         font-size: 0.95rem;
         min-height: 42px;
         transition:
           background-color 0.2s ease,
-          transform 0.1s ease;
+          transform 0.1s ease,
+          box-shadow 0.2s ease;
         border: none;
         cursor: pointer;
         text-align: center;
+        box-shadow: 0 3px 8px rgba(0, 51, 102, 0.28);
       }
 
       .job-link:hover {
-        background-color: var(--accent-hover);
+        background-color: var(--bgu-blue-deep);
         transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(0, 40, 85, 0.38);
+      }
+
+      .job-link:focus-visible {
+        outline: 2px solid var(--bgu-cyan);
+        outline-offset: 2px;
       }
 
       .status-message-container {
@@ -221,8 +356,8 @@
       .spinner {
         width: 38px;
         height: 38px;
-        border: 3.5px solid rgba(0, 120, 212, 0.2);
-        border-left-color: var(--accent-start);
+        border: 3.5px solid rgba(0, 51, 102, 0.15);
+        border-left-color: var(--bgu-blue-blackwell);
         border-radius: 50%;
         margin: 0 auto 16px auto;
         animation: spin 1s linear infinite;
@@ -245,43 +380,44 @@
       }
 
       #load-more-btn {
-        min-width: 160px;
+        min-width: 170px;
+        background-color: var(--bgu-blue-blackwell);
+      }
+
+      #load-more-btn:hover {
+        background-color: var(--bgu-blue-deep);
       }
 
       /* ----------------------------------------------------
          OPTIMIZACIONES RESPONSIVE (Móviles y Tablets)
          ---------------------------------------------------- */
-      @media (max-width: 640px) {
+      @media screen and (max-width: 768px) {
         body {
-          padding: 16px 10px;
+          padding: 20px 12px;
         }
 
         .container {
-          padding: 18px 14px;
-          border-radius: 12px;
+          padding: 24px 18px;
+          border-radius: 14px;
         }
 
         h1 {
-          font-size: 1.6rem;
+          font-size: 1.75rem;
           margin-bottom: 24px;
         }
 
         .job-item {
-          padding: 18px 14px;
+          padding: 18px 16px;
           margin-bottom: 16px;
-          border-radius: 10px;
         }
 
         .job-title {
-          font-size: 1.18rem;
-          line-height: 1.35;
-          margin-bottom: 10px;
+          font-size: 1.2rem;
         }
 
-        .job-description {
-          font-size: 0.92rem;
-          line-height: 1.55;
-          margin-bottom: 16px;
+        .job-company-logo {
+          width: 44px;
+          height: 44px;
         }
 
         .job-footer {
@@ -290,46 +426,42 @@
           gap: 12px;
         }
 
-        .job-date {
-          font-size: 0.82rem;
-          color: #718096;
-        }
-
         .job-link {
           width: 100%;
-          padding: 12px 16px;
-          font-size: 0.95rem;
         }
 
-        #load-more-btn {
-          width: 100%;
-          max-width: 280px;
-        }
-
-        /* Aligerar animación y blur en móviles */
-        body::before {
-          filter: blur(40px);
-          animation: none;
+        .job-date {
+          justify-content: center;
         }
       }
 
-      @media (prefers-reduced-motion: reduce) {
-        body::before {
-          animation: none;
+      @media screen and (max-width: 480px) {
+        body {
+          padding: 12px 8px;
         }
-        .job-item,
-        .job-link {
-          transition: none;
+
+        .container {
+          padding: 18px 12px;
+          border-radius: 12px;
+        }
+
+        h1 {
+          font-size: 1.5rem;
+        }
+
+        .job-header {
+          gap: 12px;
         }
       }
     </style>
   </head>
   <body>
     <div class="container">
+      <h1>Bolsa de Trabajo</h1>
       <div id="jobs-container">
         <div class="status-message-container">
           <div class="spinner"></div>
-          <p>Cargando ofertas...</p>
+          <p>Cargando ofertas de empleo...</p>
         </div>
       </div>
       <div id="pagination-container">
@@ -340,12 +472,19 @@
     </div>
 
     <script>
-      // Detección automática si se está visualizando dentro de un <iframe>
+      function notifyParentHeight() {
+        const height = document.documentElement.scrollHeight
+        window.parent.postMessage({ frameHeight: height }, '*')
+      }
+
+      window.addEventListener('load', notifyParentHeight)
+      window.addEventListener('resize', notifyParentHeight)
+
       if (window.self !== window.top) {
         document.body.classList.add('in-iframe')
       }
 
-      // ¡IMPORTANTE! Reemplaza esta URL con la URL de tu implementación de Google Apps Script.
+      // ¡IMPORTANTE! URL de la API de Google Apps Script para Blackwell
       const API_URL =
         'https://script.google.com/macros/s/AKfycbw6zlpH_UgmixrITM7O9PNeyakoggpN5Gk_vt3bmTYgwjIH6yD6GZnpMtt01NsL2GCL/exec'
 
@@ -354,34 +493,8 @@
       const JOBS_PER_PAGE = 5
 
       const jobsContainer = document.getElementById('jobs-container')
-      const paginationContainer = document.getElementById(
-        'pagination-container',
-      )
+      const paginationContainer = document.getElementById('pagination-container')
       const loadMoreBtn = document.getElementById('load-more-btn')
-
-      // Función para notificar la altura exacta al documento padre (LMS / Moodle)
-      function notifyParentHeight() {
-        if (window.self !== window.top) {
-          const height = Math.max(
-            document.body.scrollHeight,
-            document.documentElement.scrollHeight,
-          )
-          window.parent.postMessage(
-            {
-              type: 'bolsa-bgu-resize',
-              height: height,
-            },
-            '*',
-          )
-        }
-      }
-
-      // Escuchar cambios de tamaño para mantener el iframe sincronizado
-      window.addEventListener('resize', notifyParentHeight)
-      if ('ResizeObserver' in window) {
-        const resizeObserver = new ResizeObserver(() => notifyParentHeight())
-        resizeObserver.observe(document.body)
-      }
 
       function escapeHtml(str) {
         if (!str) return ''
@@ -392,7 +505,6 @@
 
       function formatDate(dateStr) {
         if (!dateStr) return 'Fecha no disponible'
-        // Si viene en formato ISO o YYYY-MM-DD, parsear con partes de fecha local para evitar desfases de zona horaria
         if (typeof dateStr === 'string' && /^\d{4}-\d{2}-\d{2}/.test(dateStr)) {
           const parts = dateStr.slice(0, 10).split('-')
           const localDate = new Date(
@@ -416,9 +528,9 @@
 
         if (jobsToDisplay.length === 0 && currentIndex === 0) {
           jobsContainer.innerHTML = `
-                    <div class="status-message-container">
-                        <p>No se encontraron ofertas de empleo en este momento.</p>
-                    </div>`
+            <div class="status-message-container">
+                <p>No se encontraron ofertas de empleo en este momento.</p>
+            </div>`
           notifyParentHeight()
           return
         }
@@ -426,9 +538,15 @@
         const jobsHtml = jobsToDisplay
           .map((job) => {
             const title = escapeHtml(job.title || 'Título no disponible')
-            const description = escapeHtml(
-              job.description || 'Sin descripción disponible.',
-            )
+            const company = escapeHtml(job.company || '')
+            const location = escapeHtml(job.location || '')
+            const modality = escapeHtml(job.modality || '')
+            const salary = escapeHtml(job.salary || '')
+            const portal = escapeHtml(job.portal || '')
+            const description = escapeHtml(job.description || '')
+            const rawLogo = job.logo ? job.logo.trim() : ''
+            const logo = (rawLogo && (rawLogo.startsWith('http://') || rawLogo.startsWith('https://'))) ? rawLogo : ''
+
             const rawLink = job.link ? job.link.trim() : ''
             const link =
               rawLink.startsWith('http://') || rawLink.startsWith('https://')
@@ -436,27 +554,68 @@
                 : rawLink
                   ? `https://${rawLink}`
                   : '#'
-            const date = formatDate(job.pubDate)
+            const date = formatDate(job.pubDate || job.regDate)
             const buttonHtml = rawLink
               ? `<a href="${escapeHtml(link)}" class="job-link" target="_blank" rel="noopener noreferrer">Ver Oferta</a>`
               : ''
 
+            // Logo HTML (si existe)
+            const logoHtml = logo
+              ? `<img src="${escapeHtml(logo)}" alt="${company || 'Logo'}" class="job-company-logo" onerror="this.style.display='none'">`
+              : ''
+
+            // Metadatos
+            let metaHtml = ''
+            if (company) {
+              metaHtml += `<div class="job-meta-item"><span class="job-meta-icon">🏢</span><span class="job-company-highlight">${company}</span></div>`
+            }
+            if (location) {
+              metaHtml += `<div class="job-meta-item"><span class="job-meta-icon">📍</span><span>${location}</span></div>`
+            }
+            if (modality && !salary) {
+              metaHtml += `<div class="job-meta-item"><span class="job-meta-icon">💼</span><span>${modality}</span></div>`
+            }
+
+            // Badges (Sueldo, Modalidad, Portal)
+            let badgesHtml = ''
+            if (salary && salary !== 'Competitive / Not Disclosed') {
+              badgesHtml += `<span class="badge badge-salary">💵 ${salary}</span>`
+            }
+            if (modality) {
+              badgesHtml += `<span class="badge badge-modality">💼 ${modality}</span>`
+            }
+            if (portal) {
+              badgesHtml += `<span class="badge badge-portal">🌐 Portal: ${portal}</span>`
+            }
+
+            // Descripción (opcional si existe)
+            const descHtml = description
+              ? `<p class="job-description">${description}</p>`
+              : ''
+
             return `
-                    <div class="job-item">
-                        <h2 class="job-title">${title}</h2>
-                        <p class="job-description">${description}</p>
-                        <hr>
-                        <div class="job-footer">
-                            <small class="job-date">Publicado: ${date}</small>
-                            ${buttonHtml}
-                        </div>
-                    </div>
-                `
+              <div class="job-item">
+                  <div class="job-header">
+                      <div class="job-header-text">
+                          <h2 class="job-title">${title}</h2>
+                      </div>
+                      ${logoHtml}
+                  </div>
+                  ${metaHtml ? `<div class="job-meta-list">${metaHtml}</div>` : ''}
+                  ${badgesHtml ? `<div class="job-badges">${badgesHtml}</div>` : ''}
+                  ${descHtml}
+                  <hr>
+                  <div class="job-footer">
+                      <small class="job-date">Publicado: ${date}</small>
+                      ${buttonHtml}
+                  </div>
+              </div>
+            `
           })
           .join('')
 
         if (currentIndex === 0) {
-          jobsContainer.innerHTML = '' // Limpiar spinner solo en la primera carga
+          jobsContainer.innerHTML = ''
         }
         jobsContainer.insertAdjacentHTML('beforeend', jobsHtml)
 
@@ -468,7 +627,6 @@
           loadMoreBtn.style.display = 'none'
         }
 
-        // Notificar cambio de altura tras renderizar las ofertas
         notifyParentHeight()
       }
 
@@ -505,9 +663,9 @@
         } catch (error) {
           console.error('Error al obtener los empleos:', error)
           jobsContainer.innerHTML = `
-                    <div class="status-message-container">
-                        <p class="error-message">Hubo un problema al cargar los datos.<br><small>${error.message}</small></p>
-                    </div>`
+            <div class="status-message-container">
+                <p class="error-message">Hubo un problema al cargar los datos.<br><small>${error.message}</small></p>
+            </div>`
           paginationContainer.style.display = 'none'
           notifyParentHeight()
         }
